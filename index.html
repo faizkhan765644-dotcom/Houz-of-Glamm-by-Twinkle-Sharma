@@ -129,7 +129,7 @@
             background: rgba(250, 248, 245, 0.95);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-            padding: 15px 0;
+            padding: 10px 0;
             transition: var(--transition);
         }
 
@@ -139,28 +139,16 @@
             align-items: center;
         }
 
-        /* Text Logo */
+        /* Updated Logo CSS */
         .logo {
             display: flex;
-            flex-direction: column;
             align-items: center;
-            line-height: 1.1;
         }
-        .logo .main-name {
-            font-family: var(--font-heading);
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: var(--black);
-            letter-spacing: 1px;
-        }
-        .logo .main-name span { color: var(--gold); }
-        .logo .sub-name {
-            font-family: var(--font-body);
-            font-size: 0.55rem;
-            font-weight: 600;
-            color: var(--text-light);
-            letter-spacing: 3px;
-            text-transform: uppercase;
+        .logo img {
+            height: 65px; /* Fits perfectly in header */
+            width: auto;
+            object-fit: contain;
+            mix-blend-mode: multiply; /* Blends white background */
         }
 
         .nav-links {
@@ -263,16 +251,19 @@
             border-radius: 8px;
             overflow: hidden;
             box-shadow: var(--shadow-hover);
+            background-color: var(--text-dark);
         }
 
-        .hero-image img {
+        /* Updated to support video */
+        .hero-image img, 
+        .hero-image video {
             width: 100%;
             height: 600px;
             object-fit: cover;
             transition: var(--transition);
         }
         
-        .hero-image:hover img { transform: scale(1.03); }
+        .hero-image:hover video { transform: scale(1.03); }
 
         .floating-tag {
             position: absolute;
@@ -451,7 +442,7 @@
            ================================================================ */
         .final-cta {
             padding: 100px 0;
-            background: linear-gradient(rgba(250, 248, 245, 0.9), rgba(250, 248, 245, 0.9)), url('https://images.unsplash.com/photo-1610030469983-98e550d615ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover fixed;
+            background: linear-gradient(rgba(250, 248, 245, 0.9), rgba(250, 248, 245, 0.9)), url('https://houz-of-glamm-by-twinkle-sharma.faizkhan765644.workers.dev/mpp%206.jpg') center/cover fixed;
             text-align: center;
         }
         .final-cta .container { display: flex; flex-direction: column; align-items: center; gap: 20px; }
@@ -467,9 +458,14 @@
         .footer { background-color: #0A0A0A; color: #CCCCCC; padding: 70px 0 20px; font-size: 0.9rem; }
         .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 50px; }
         
-        .footer-brand .logo { align-items: flex-start; margin-bottom: 20px; }
-        .footer-brand .logo .main-name { color: var(--white); }
-        .footer-brand .logo .sub-name { color: var(--gold); }
+        /* Updated Footer Logo */
+        .footer-brand .logo { display: inline-block; margin-bottom: 20px; }
+        .footer-brand .logo img { 
+            height: 65px; 
+            width: auto; 
+            object-fit: contain; 
+            mix-blend-mode: screen; /* Helps blend logo on dark background */
+        }
         
         .footer-brand p { color: #888888; max-width: 250px; margin-bottom: 20px; }
         
@@ -497,7 +493,7 @@
             .hero p { margin: 0 auto 30px; }
             .hero-btns { justify-content: center; }
             
-            .hero-image img { height: 400px; }
+            .hero-image img, .hero-image video { height: 400px; }
             .floating-tag { left: 10px; bottom: 10px; }
             
             .craft-image-wrapper { max-width: 600px; margin: 0 auto; height: 400px; }
@@ -516,6 +512,8 @@
             .nav-links { display: none; }
             .header-inner { justify-content: space-between; }
             
+            .logo img { height: 50px; } /* Smaller on mobile */
+            
             .hero h1 { font-size: 2.8rem; }
             .section-title { font-size: 2rem; }
             .final-cta h2 { font-size: 2.2rem; }
@@ -529,7 +527,7 @@
             .btn { width: 100%; }
             
             .footer-grid { grid-template-columns: 1fr; text-align: center; }
-            .footer-brand .logo { align-items: center; }
+            .footer-brand .logo { display: flex; justify-content: center; }
             .footer-brand p { margin: 0 auto 20px; }
             .footer-social { justify-content: center; }
             .footer-contact p { justify-content: center; }
@@ -549,10 +547,9 @@
     <!-- HEADER -->
     <header class="header">
         <div class="container header-inner">
-            <!-- Text Logo -->
+            <!-- Updated Logo Image -->
             <a href="#" class="logo">
-                <span class="main-name">HOUZ OF <span>GLAMM</span></span>
-                <span class="sub-name">by Twinkle Sharma</span>
+                <img src="https://houz-of-glamm-by-twinkle-sharma.faizkhan765644.workers.dev/glamm%20logo.jpg" alt="Houz of Glamm Logo">
             </a>
 
             <ul class="nav-links">
@@ -582,8 +579,8 @@
                 </div>
             </div>
             <div class="hero-image">
-                <!-- High quality fashion image -->
-                <img src="https://images.unsplash.com/photo-1583391733958-6d4d0845133e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Designer Festive Fit">
+                <!-- Replaced Image with Video -->
+                <video src="https://houz-of-glamm-by-twinkle-sharma.faizkhan765644.workers.dev/mpp%201.mp4" autoplay loop muted playsinline></video>
                 <div class="floating-tag">
                     <i class="fa-solid fa-globe"></i>
                     <div><p>Ship Worldwide</p></div>
@@ -623,7 +620,8 @@
         <div class="container">
             <div class="craft-image-block">
                 <div class="craft-image-wrapper">
-                    <img src="https://images.unsplash.com/photo-1610030469983-98e550d615ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Craftsmanship Detail">
+                    <!-- Using mpp6 for craftsmanship -->
+                    <img src="https://houz-of-glamm-by-twinkle-sharma.faizkhan765644.workers.dev/mpp%206.jpg" alt="Craftsmanship Detail">
                 </div>
                 <div class="craft-testimonial">
                     <blockquote>“The outfit was an absolute head-turner! Felt like a celebrity.”</blockquote>
@@ -670,10 +668,10 @@
             <p class="section-subtitle">From everyday elegance to celebration-ready glamour.</p>
             
             <div class="grid-4">
-                <!-- Collection 1 -->
+                <!-- Collection 1 (mpp2) -->
                 <div class="collection-card">
                     <div class="card-img">
-                        <img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Cotton Comfort">
+                        <img src="https://houz-of-glamm-by-twinkle-sharma.faizkhan765644.workers.dev/mpp2.jpg" alt="Festive Wear">
                     </div>
                     <div class="card-content">
                         <h3>Festive Wear</h3>
@@ -682,10 +680,10 @@
                     </div>
                 </div>
 
-                <!-- Collection 2 -->
+                <!-- Collection 2 (mpp3) -->
                 <div class="collection-card">
                     <div class="card-img">
-                        <img src="https://images.unsplash.com/photo-1583391733958-6d4d0845133e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Silk Luxe">
+                        <img src="https://houz-of-glamm-by-twinkle-sharma.faizkhan765644.workers.dev/mpp%203.jpg" alt="Designer Suits">
                     </div>
                     <div class="card-content">
                         <h3>Designer Suits</h3>
@@ -694,10 +692,10 @@
                     </div>
                 </div>
 
-                <!-- Collection 3 -->
+                <!-- Collection 3 (mpp4) -->
                 <div class="collection-card">
                     <div class="card-img">
-                        <img src="https://images.unsplash.com/photo-1620613106030-46a7f0a86b86?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Georgette & Chiffon">
+                        <img src="https://houz-of-glamm-by-twinkle-sharma.faizkhan765644.workers.dev/mpp%204.jpg" alt="Party Wear">
                     </div>
                     <div class="card-content">
                         <h3>Party Wear</h3>
@@ -706,10 +704,10 @@
                     </div>
                 </div>
 
-                <!-- Collection 4 -->
+                <!-- Collection 4 (mpp5) -->
                 <div class="collection-card">
                     <div class="card-img">
-                        <img src="https://images.unsplash.com/photo-1605763240000-7e93b172d754?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Designer Drapes">
+                        <img src="https://houz-of-glamm-by-twinkle-sharma.faizkhan765644.workers.dev/mpp%205.jpg" alt="Custom Looks">
                     </div>
                     <div class="card-content">
                         <h3>Custom Looks</h3>
@@ -732,11 +730,11 @@
             </div>
 
             <div class="product-grid">
-                <!-- Product 1 (Requested exactly) -->
+                <!-- Product 1 (mpp2) -->
                 <div class="product-card">
                     <div class="product-image">
                         <a href="https://www.instagram.com/houzofglamm/">
-                            <img src="https://images.unsplash.com/photo-1610030469983-98e550d615ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Mysore Silk Crepe" loading="lazy" />
+                            <img src="https://houz-of-glamm-by-twinkle-sharma.faizkhan765644.workers.dev/mpp2.jpg" alt="Mysore Silk Crepe" loading="lazy" />
                         </a>
                         <span class="tag">Bestseller</span>
                         <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
@@ -758,11 +756,11 @@
                     </div>
                 </div>
 
-                <!-- Product 2 -->
+                <!-- Product 2 (mpp3) -->
                 <div class="product-card">
                     <div class="product-image">
                         <a href="https://www.instagram.com/houzofglamm/">
-                            <img src="https://images.unsplash.com/photo-1583391733958-6d4d0845133e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Designer Anarkali" loading="lazy" />
+                            <img src="https://houz-of-glamm-by-twinkle-sharma.faizkhan765644.workers.dev/mpp%203.jpg" alt="Designer Anarkali" loading="lazy" />
                         </a>
                         <span class="tag">New</span>
                         <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
@@ -784,11 +782,11 @@
                     </div>
                 </div>
 
-                <!-- Product 3 -->
+                <!-- Product 3 (mpp4) -->
                 <div class="product-card">
                     <div class="product-image">
                         <a href="https://www.instagram.com/houzofglamm/">
-                            <img src="https://images.unsplash.com/photo-1620613106030-46a7f0a86b86?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Festive Lehenga" loading="lazy" />
+                            <img src="https://houz-of-glamm-by-twinkle-sharma.faizkhan765644.workers.dev/mpp%204.jpg" alt="Festive Lehenga" loading="lazy" />
                         </a>
                         <span class="tag">Top Rated</span>
                         <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
@@ -810,11 +808,11 @@
                     </div>
                 </div>
 
-                <!-- Product 4 -->
+                <!-- Product 4 (mpp5) -->
                 <div class="product-card">
                     <div class="product-image">
                         <a href="https://www.instagram.com/houzofglamm/">
-                            <img src="https://images.unsplash.com/photo-1605763240000-7e93b172d754?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Indo-Western Set" loading="lazy" />
+                            <img src="https://houz-of-glamm-by-twinkle-sharma.faizkhan765644.workers.dev/mpp%205.jpg" alt="Indo-Western Set" loading="lazy" />
                         </a>
                         <button class="wishlist-btn" aria-label="Add to wishlist">♡</button>
                     </div>
@@ -918,9 +916,9 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
+                    <!-- Updated Footer Logo Image -->
                     <a href="#" class="logo">
-                        <span class="main-name">HOUZ OF <span style="color:var(--gold)">GLAMM</span></span>
-                        <span class="sub-name">by Twinkle Sharma</span>
+                        <img src="https://houz-of-glamm-by-twinkle-sharma.faizkhan765644.workers.dev/glamm%20logo.jpg" alt="Houz of Glamm Logo">
                     </a>
                     <p>H.O.G - The Designer Studio creating looks, sparking trends. Fashion | Festive fits | Made with love.</p>
                     <div class="footer-social">
